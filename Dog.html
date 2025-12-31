@@ -1,0 +1,108 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif;}
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+.container {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,0,0,0.5);
+  animation: fadeIn 2s ease;
+}
+h1 {
+  font-size:3rem;
+  margin-bottom:10px;
+}
+h2 {
+  font-weight:300;
+  margin-bottom:20px;
+}
+.photo {
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid gold;
+  margin:20px 0;
+  animation: pulse 3s infinite;
+}
+button {
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:gold;
+  color:black;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover {
+  background:white;
+  transform: scale(1.05);
+}
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.7);}
+  70% { box-shadow: 0 0 0 25px rgba(255,215,0,0);}
+  100% { box-shadow: 0 0 0 0 rgba(255,215,0,0);}
+}
+.firework {
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:gold;
+  border-radius:50%;
+  animation: explode 1.5s linear infinite;
+}
+@keyframes explode {
+  from {transform: translateY(0) scale(1);}
+  to {transform: translateY(-300px) scale(0); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎆 Happy New Year 2026 🎆</h1>
+  <h2>Wishing you success, happiness & peace!</h2>
+  <img src="photo.jpg" class="photo">
+  <br>
+  <button onclick="playMusic()">Play Music 🎶</button>
+  <audio id="bgm" src="music.mp3"></audio>
+</div>
+
+<script>
+function playMusic(){
+  document.getElementById("bgm").play();
+}
+
+setInterval(() => {
+  const fw = document.createElement('div');
+  fw.className = 'firework';
+  fw.style.left = Math.random() * window.innerWidth + 'px';
+  fw.style.bottom = '0px';
+  document.body.appendChild(fw);
+  setTimeout(() => fw.remove(), 1500);
+}, 300);
+</script>
+
+</body>
+</html>
